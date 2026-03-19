@@ -1,0 +1,40 @@
+{
+  "policies": [
+    {
+      "handler": {
+        "export": "MockApiInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {}
+      },
+      "name": "mock-api-inbound",
+      "policyType": "mock-api-inbound"
+    },
+    {
+      "handler": {
+        "export": "JWTScopeValidationInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "scopes": [
+            "read:users",
+            "write:projects"
+          ]
+        }
+      },
+      "name": "jwt-scopes-inbound",
+      "policyType": "jwt-scopes-inbound"
+    },
+    {
+      "handler": {
+        "export": "OpenIdJwtInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "audience": "https://todo.zuplo.io",
+          "issuer": "https://auth.example.com",
+          "secret": "f9b3c6a1e4d87f2b9c0a5e6d3f8b1c7a9d2e4f6a8c1b3d5e7f9a0c2e4b6d8f1a"
+        }
+      },
+      "name": "open-id-jwt-auth-inbound",
+      "policyType": "open-id-jwt-auth-inbound"
+    }
+  ]
+}
