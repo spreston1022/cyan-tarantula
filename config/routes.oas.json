@@ -69,6 +69,9 @@
             "inbound": [
               "open-id-jwt-auth-inbound",
               "jwt-scopes-inbound"
+            ],
+            "outbound": [
+              "custom-code-outbound"
             ]
           }
         },
